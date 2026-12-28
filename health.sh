@@ -3,7 +3,7 @@
 log=~/scripts/health.log
 now=$(date '+%F %T')
 status=OK
-for svc in nginx startup-api ssh; do
+for svc in nginx startup-api ssh cron; do
   if ! systemctl is-active --quiet $svc; then
     echo "$now FAIL service $svc down" >> $log
     status=FAIL
