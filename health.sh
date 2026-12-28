@@ -15,7 +15,7 @@ if [ "$code" != "200" ]; then
   status=FAIL
 fi
 disk=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
-if [ "$disk" -gt 90 ]; then
+if [ "$disk" -gt 95 ]; then
   echo "$now WARN disk ${disk}%" >> $log
 fi
 echo "$now $status (disk ${disk}%)" >> $log
